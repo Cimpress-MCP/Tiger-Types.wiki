@@ -1,1 +1,23 @@
-TBD
+Tiger.Types 5.0 is a moderate rethinking of the organization and capabilities of the library. Taking lessons from years of implementation experience across several teams, Tiger.Types has become a larger and more useful API.
+
+## Tiger.ErrorTypes Has Been Completely Subsumed
+
+- The `Error` type has been moved into Tiger.Types without major modification.
+- `Result<TOk>` has been retired in favor of `Either<TLeft, TRight>`
+- `Try<TOk>` has grown an error type, and is now spelled `Try<TErr, TOk>`
+
+Development experience has shown that the relevant applications of `Error` are not as wide as previously supposed. Teams have taken Tiger.Types into domains which were not foreseen, and for those domains, `Either<TLeft, TRight>` is more useful. Additionally, the type-signature convenience of `Result<TOk>` and `Try<TOk>` was too tempting, and these types were applied in situations when they were not the right fit.
+
+`Result<TOk>` can be replaced directly with `Either<Error, TRight>`, and `Try<TOk>` can be replaced directly with `Try<Error, TOk>`. No functionality will be lost, and quite a lot will be gained, as pains were taken to make these types bi-mappable, bi-bindable, bi-tappable, and so on. However, the new pattern-matching capabilities of C# may make applying `Exception` to `TLeft` or `TErr` significantly more useful, especially for applications with top-level error handling.
+
+## Async Methods More Consistently Have an `Async` Suffix
+
+The previous design was considered from a viewpoint of convenience in declaration and refactoring. If a method called within a `Map` method became asynchronous, a developer would not have to change all the outer `Map` calls. This fell apart in the face of C#'s limited type inference. Developers overwhelmingly would prefer to be able to use method groups in `Map`, `Bind`, and the like, and differentiating between the sync and async versions of methods makes this possible in more places. <sub>Additionally, the functionality behind the `Async` variants may change completely when Tiger.Types grows support for applicative abstractions.</sub>
+
+## More Variants of `TryGetValue` Have Been Added for More Dictionary Types
+
+This one's just housekeeping. In C#, `IDictionary<TKey, TValue>` does not inherit from `IReadOnlyDictionary<TKey, TValue>`. Providing `TryGetValue` for both of them means that some classes such as `Dictionary<TKey, TValue>` get confused about which overload to call. Additional extension methods for `Dictionary<TKey, TValue>` and `ImmutableDictionary<TKey, TValue>` have been provided to reduce the incidence of this.
+
+## The Variants of `Union` Have Been Retired
+
+No one was using them.
