@@ -8,7 +8,7 @@ Tiger.Types 5.0 is a moderate rethinking of the organization and capabilities of
 
 Development experience has shown that the relevant applications of `Error` are not as wide as previously supposed. Teams have taken Tiger.Types into domains which were not foreseen, and for those domains, `Either<TLeft, TRight>` is more useful. Additionally, the type-signature convenience of `Result<TOk>` and `Try<TOk>` was too tempting, and these types were applied in situations when they were not the right fit.
 
-`Result<TOk>` can be replaced directly with `Either<Error, TRight>`, and `Try<TOk>` can be replaced directly with `Try<Error, TOk>`. No functionality will be lost, and quite a lot will be gained, as pains were taken to make these types bi-mappable, bi-bindable, bi-tappable, and so on. However, the new pattern-matching capabilities of C# may make applying `Exception` in place of `Error` significantly more useful, especially for applications with top-level error handling.
+`Result<TOk>` can be replaced directly with `Either<Error, TRight>`, and `Try<TOk>` can be replaced directly with `Try<Error, TOk>`. No functionality will be lost, and quite a lot will be gained, as pains were taken to make these types bi-mappable, bi-bindable, bi-tappable, and so on. However, the new pattern-matching capabilities of C# may make applying `Exception` in place of `Error` significantly more useful, especially for applications resembling AWS Lambda Functions.
 
 ## Async Methods More Consistently Have an `Async` Suffix
 
