@@ -27,6 +27,10 @@ The previous design was considered from a viewpoint of convenience in declaratio
 
 Some environments require the use of exceptions. AWS Lambda Functions, for example, can only report errors via thrown exception. Currently, the prevailing pattern is to use `Error` as the error type and check the state of the Tiger.Types value directly. If error, forcibly unwrap to the error type, convert to an exception, and throw that exception. If not error, forcibly unwrap to the value type, and continue. This is both inconvenient and error-prone, so an escape hatch in the form of the `Assert` method has been added to all relevant types. This performs all of the actions described in the current pattern, accepting a lambda for transformation to an exception. Additionally, if the error type of the type _is_ `Exception` (or any subclass), no transformation is required.
 
+## More Framework Support
+
+Tiger.Types targets both "netstandard1.0" and "netstandard2.0". On frameworks that support "netstandard2.0", Tiger.Types will prefer libraries supplied by the framework over those from NuGet for libraries such as "System.ValueType" and "System.Collections.Immutable".
+
 ## More Variants of `TryGetValue` Have Been Added for More Dictionary Types
 
 This one's just housekeeping. In C#, `IDictionary<TKey, TValue>` does not inherit from `IReadOnlyDictionary<TKey, TValue>`. Providing `TryGetValue` for both of them means that some classes such as `Dictionary<TKey, TValue>` get confused about which overload to call. Additional extension methods for `Dictionary<TKey, TValue>` and `ImmutableDictionary<TKey, TValue>` have been provided to reduce the incidence of this.
