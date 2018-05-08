@@ -5,6 +5,9 @@ The roadmap for releases in the 5.x series is this:
 - 5.0: The **Apocalyptic Changes** Release
 - 5.1: The **Collecting Extensions** Release
 - 5.2: The **Applicative Revolution** Release
+- 5.3: The **Null Efficiency** Release
+
+Upcoming features in C# 8 may alter or remove some of these releases.
 
 ## Tiger.ErrorTypes Has Been Completely Subsumed
 
