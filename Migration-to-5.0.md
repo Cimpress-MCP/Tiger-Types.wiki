@@ -14,6 +14,10 @@ Development experience has shown that the relevant applications of `Error` are n
 
 The previous design was considered from a viewpoint of convenience in declaration and refactoring. If a method called within a `Map` method became asynchronous, a developer would not have to change all the outer `Map` calls. This fell apart in the face of C#'s limited type inference. Developers overwhelmingly would prefer to be able to use method groups in `Map`, `Bind`, and the like, and differentiating between the sync and async versions of methods makes this possible in more places. <sub>Additionally, the functionality behind the `Async` variants may change completely when Tiger.Types grows support for applicative abstractions.</sub>
 
+## More Escape Hatches Have Been Added
+
+Some environments require the use of exceptions. AWS Lambda Functions, for example, can only report errors via thrown exception. Currently, the prevailing pattern is to use `Error` as the error type and check the state of the Tiger.Types value directly. If error, forcibly unwrap to the error type, convert to an exception, and throw that exception. If not error, forcibly unwrap to the value type, and continue. This is both inconvenient and error-prone, so an escape hatch in the form of the `Assert` method has been added to all relevant types. This performs all of the actions described in the current pattern, accepting a lambda for transformation to an exception. Additionally, if the error type of the type _is_ `Exception` (or any subclass), no transformation is required.
+
 ## More Variants of `TryGetValue` Have Been Added for More Dictionary Types
 
 This one's just housekeeping. In C#, `IDictionary<TKey, TValue>` does not inherit from `IReadOnlyDictionary<TKey, TValue>`. Providing `TryGetValue` for both of them means that some classes such as `Dictionary<TKey, TValue>` get confused about which overload to call. Additional extension methods for `Dictionary<TKey, TValue>` and `ImmutableDictionary<TKey, TValue>` have been provided to reduce the incidence of this.
