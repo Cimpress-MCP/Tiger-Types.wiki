@@ -25,3 +25,7 @@ This one's just housekeeping. In C#, `IDictionary<TKey, TValue>` does not inheri
 ## The Variants of `Union` Have Been Retired
 
 No one was using them.
+
+## More _More_
+
+This document only attempts to document the breaking or pattern-improving changes to the library. Nearly all of the methods in Tiger.Types have received an improvement, whether in runtime efficiency or in new, convenient overloads.
