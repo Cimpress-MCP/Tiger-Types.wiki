@@ -1,5 +1,11 @@
 Tiger.Types 5.0 is a moderate rethinking of the organization and capabilities of the library. Taking lessons from years of implementation experience across several teams, Tiger.Types has become a larger and more useful API.
 
+The roadmap for releases in the 5.x series is this:
+
+- 5.0: The **Apocalyptic Changes** Release
+- 5.1: The **Collecting Extensions** Release
+- 5.2: The **Applicative Revolution** Release
+
 ## Tiger.ErrorTypes Has Been Completely Subsumed
 
 - The `Error` type has been moved into Tiger.Types without major modification.
